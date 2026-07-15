@@ -1,13 +1,13 @@
 'use client';
 import { usePathname } from 'next/navigation';
 import { PANEL_SHORT } from '@/lib/constants';
-import { Menu } from 'lucide-react';
 
 export default function Topbar() {
   const pathname = usePathname();
 
   const getTitle = () => {
     if (pathname === '/ranking') return { emoji: '🏆', text: 'Ranking Penilaian' };
+    if (pathname === '/analyzer') return { emoji: '💡', text: 'Analisis AI Perniagaan' };
     const m = pathname.match(/\/panel\/(\d+)/);
     if (m) return { emoji: '📊', text: `Panel ${m[1]} — ${PANEL_SHORT[m[1]] || ''}` };
     return { emoji: '📋', text: 'IMEX 2026' };

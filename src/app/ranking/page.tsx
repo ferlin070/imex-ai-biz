@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useImexData } from '@/hooks/useImexData';
 import { RankingItem, ImexRecord } from '@/lib/types';
 import { MAX_SCORES } from '@/lib/constants';
-import { Trophy, Medal, Printer } from 'lucide-react';
+import { Printer } from 'lucide-react';
 
 export default function RankingPage() {
   const { data: allData = [], isLoading } = useImexData({ refetchInterval: 5000 });
@@ -57,16 +57,6 @@ export default function RankingPage() {
   );
 
   const handlePrint = () => { window.print(); };
-  const printGroup = () => {
-    const tableHtml = document.querySelector('.data-table')?.outerHTML;
-    if (!tableHtml) return;
-    const printWindow = window.open('', '_blank');
-    if (!printWindow) return;
-    printWindow.document.write(`<!DOCTYPE html><html><head><title>Ranking PDF</title><style>${document.querySelector('style')?.innerHTML || ''}</style></head><body>${tableHtml}</body></html>`);
-    printWindow.document.close();
-    printWindow.focus();
-    printWindow.print();
-  };
 
   const printGroupDetails = (tajuk: string) => {
     const groupData = allData.filter(d => d.tajuk_projek === tajuk);
@@ -84,7 +74,7 @@ export default function RankingPage() {
     const calcAvg = (key: keyof ImexRecord) => {
       const valid = panels.filter(p => p !== undefined);
       if (valid.length === 0) return '-';
-      const sum = valid.reduce((acc, p) => acc + ((p as any)[key] || 0), 0);
+      const sum = valid.reduce((acc, p) => acc + ((p[key] as number) || 0), 0);
       return (sum / valid.length).toFixed(1);
     };
 
@@ -210,7 +200,7 @@ export default function RankingPage() {
             ].map(tab => (
               <button 
                 key={tab.id} 
-                onClick={() => setActiveTab(tab.id as any)}
+                onClick={() => setActiveTab(tab.id as 'keseluruhan' | 'persembahan' | 'semangat' | 'idea')}
                 className={activeTab === tab.id ? 'btn-primary' : 'btn-ghost'}
                 style={{ 
                   padding: '8px 16px', 

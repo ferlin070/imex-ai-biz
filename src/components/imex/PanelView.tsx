@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useImexData, useDeleteImex } from '@/hooks/useImexData';
-import { PANELS, PANEL_SHORT, MAX_SCORES } from '@/lib/constants';
+import { PANELS, PANEL_SHORT } from '@/lib/constants';
 import { ImexRecord } from '@/lib/types';
 import ImexTable from './ImexTable';
 import ImexModal from './ImexModal';
@@ -18,9 +18,6 @@ export default function PanelView({ panelId }: { panelId: string }) {
   const panelData = allData.filter(d => d.panel === panelName);
   const avgScore = panelData.length
     ? (panelData.reduce((a, b) => a + (b.jumlah_keseluruhan || 0), 0) / panelData.length).toFixed(1)
-    : '—';
-  const avgPct = panelData.length
-    ? ((panelData.reduce((a, b) => a + (b.peratus || 0), 0) / panelData.length)).toFixed(1)
     : '—';
 
   function handleEdit(item: ImexRecord) {
@@ -45,8 +42,9 @@ export default function PanelView({ panelId }: { panelId: string }) {
     try {
       await deleteImex.mutateAsync(id);
       Swal.fire({ icon: 'success', title: 'Dihapus!', toast: true, position: 'top-end', showConfirmButton: false, timer: 1500, background: '#13131a', color: '#f0f0f4' });
-    } catch (e: any) {
-      Swal.fire({ icon: 'error', title: 'Gagal', text: e.message, background: '#13131a', color: '#f0f0f4' });
+    } catch (e: unknown) {
+      const errorMsg = e instanceof Error ? e.message : 'Ralat tidak diketahui';
+      Swal.fire({ icon: 'error', title: 'Gagal', text: errorMsg, background: '#13131a', color: '#f0f0f4' });
     }
   }
 
@@ -104,7 +102,13 @@ export default function PanelView({ panelId }: { panelId: string }) {
         <ImexTable data={panelData} onEdit={handleEdit} onDelete={handleDelete} />
       )}
 
-      <ImexModal open={modalOpen} panelId={panelId} editItem={editItem} onClose={() => { setModalOpen(false); setEditItem(null); }} />
+      <ImexModal 
+        key={modalOpen ? (editItem ? `edit-${editItem.id}` : 'new') : 'closed'}
+        open={modalOpen} 
+        panelId={panelId} 
+        editItem={editItem} 
+        onClose={() => { setModalOpen(false); setEditItem(null); }} 
+      />
 
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>

@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🏆 IMEX AI-Biz: Sistem Penilaian Inovasi & Penganalisis Perniagaan AI
 
-## Getting Started
+**IMEX AI-Biz** adalah platform berasaskan web modern yang dibina khusus untuk menguruskan penilaian projek inovasi secara masa nyata (real-time), serta membekalkan ciri **Penganalisis Perniagaan AI (AI Business Analyzer)** untuk membantu usahawan dan inovator TVET memulakan langkah pengkomersialan ciptaan mereka.
 
-First, run the development server:
+Projek ini dibangunkan bersempena dengan **Innovation & Multimedia Exhibition (IMEX 2026)** untuk TVETMARA Besut.
 
+---
+
+## 🌟 Ciri-Ciri Utama
+
+1.  **Papan Pemarkahan Juri (Panel Juri)**: Borang pemarkahan mesra peranti mudah alih berskala 1-5 merangkumi pecahan aspek *Persembahan*, *Semangat Berpasukan*, dan *Idea Boleh Dipasarkan*.
+2.  **Dashboard Kedudukan Real-Time (Ranking)**: Peringkat kedudukan automatik dipaparkan secara langsung mengikut purata markah panel juri yang dikemas kini setiap 5 saat menerusi Supabase.
+3.  **Penganalisis Perniagaan AI (AI Analyzer)**:
+    *   **Indeks Kebolehsanaan Perniagaan**: Penilaian kesediaan pasaran inovasi usahawan (%).
+    *   **AI SWOT Matrix**: Analisis Kekuatan, Kelemahan, Peluang, dan Ancaman luaran yang disesuaikan secara khusus dengan tajuk inovasi.
+    *   **Pelan Blueprint Pengkomersialan**: Cadangan langkah tindakan yang terperinci bagi aspek Teknikal, Pemasaran, dan Kewangan.
+    *   **Investor Pitch Generator**: Menjana draf skrip elevator pitch 60-saat bertaraf profesional untuk pembentangan kepada agensi pembiayaan atau pelabur.
+    *   **Cetak PDF Mesra Laporan**: Rekabentuk cetakan formal yang dikhaskan (Ctrl+P) untuk usahawan memfailkan laporan fizikal.
+
+---
+
+## 🚀 Langkah Permulaan (Getting Started)
+
+### Prasyarat
+Sediakan akaun [Supabase](https://supabase.com) dan bina jadual pangkalan data bernama `data_imex`.
+
+### 1. Klon & Pasang Dependensi
+Masuk ke folder projek dan pasang pakej yang diperlukan:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Tetapan Environment Variables
+Bina fail `.env.local` di root direktori projek dan masukkan maklumat berikut:
+```env
+NEXT_PUBLIC_SUPABASE_URL=pautan_supabase_url_anda
+NEXT_PUBLIC_SUPABASE_ANON_KEY=kunci_anon_supabase_anda
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+# Masukkan key ini untuk membolehkan enjin AI dinamik diaktifkan
+GEMINI_API_KEY=kunci_api_gemini_percuma_anda
+```
+*(Nota: Jika `GEMINI_API_KEY` dikosongkan, sistem akan beralih kepada enjin cadangan heuristik tempatan yang selamat secara automatik).*
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Jalankan Pelayan Pembangunan
+Jalankan pelayan pembangunan secara lokal:
+```bash
+npm run dev
+```
 
-## Learn More
+Buka [http://localhost:3000](http://localhost:3000) melalui penyemak imbas untuk mengakses platform.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📚 Dokumentasi Lanjut
+Untuk panduan penggunaan yang lengkap dan penerangan seni bina terperinci, sila rujuk fail dokumentasi utama kami:
+*   👉 **[Dokumentasi IMEX AI-Biz untuk Usahawan (Bahasa Melayu)](file:///c:/Users/KAIHARA/Desktop/imex%202026/imex2026/DOKUMENTASI_IMEX_AI_BIZ.md)**
+*   👉 **[Langkah-Langkah Pembuatan Teknikal (Developer Docs)](file:///c:/Users/KAIHARA/Desktop/imex%202026/imex2026/DOKUMENTASI_PEMBUATAN.md)**
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+**Dikuasakan oleh Antigravity AI**

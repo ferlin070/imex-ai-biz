@@ -1,11 +1,11 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { PANELS, PANEL_SHORT } from '@/lib/constants';
-import { Trophy, Users, GraduationCap, Activity } from 'lucide-react';
+import { Trophy, Users, GraduationCap, Sparkles } from 'lucide-react';
 
 const links = [
   { name: 'Ranking', href: '/ranking', icon: Trophy, short: 'Ranking' },
+  { name: 'Analisis AI Usahawan', href: '/analyzer', icon: Sparkles, short: 'Analisis AI' },
   { name: `Panel 1`, href: '/panel/1', icon: Users, short: 'Panel 1' },
   { name: `Panel 2`, href: '/panel/2', icon: Users, short: 'Panel 2' },
   { name: `Panel 3`, href: '/panel/3', icon: Users, short: 'Panel 3' },

@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useSaveImex } from '@/hooks/useImexData';
 import { PANELS, PANEL_SHORT, PROJECT_LIST, IMEX_SCHEMA, MAX_SCORES } from '@/lib/constants';
 import { ImexRecord } from '@/lib/types';
@@ -35,22 +35,18 @@ interface Props {
 export default function ImexModal({ open, panelId, editItem, onClose }: Props) {
   const isEdit = !!editItem;
   const saveImex = useSaveImex();
-  const [tajuk, setTajuk] = useState('');
-  const [scores, setScores] = useState<Record<string, number>>(buildEmptyScores());
-
-  useEffect(() => {
+  const [tajuk, setTajuk] = useState(() => editItem ? editItem.tajuk_projek : '');
+  const [scores, setScores] = useState<Record<string, number>>(() => {
     if (editItem) {
-      setTajuk(editItem.tajuk_projek);
       const s: Record<string, number> = {};
-      for (let j = 1; j <= 19; j++) s[`p${j}`] = (editItem as any)[`p${j}`] ?? 0;
-      for (let j = 1; j <= 13; j++) s[`s${j}`] = (editItem as any)[`s${j}`] ?? 0;
-      for (let j = 1; j <= 12; j++) s[`i${j}`] = (editItem as any)[`i${j}`] ?? 0;
-      setScores(s);
-    } else {
-      setTajuk('');
-      setScores(buildEmptyScores());
+      const record = editItem as unknown as Record<string, number>;
+      for (let j = 1; j <= 19; j++) s[`p${j}`] = record[`p${j}`] ?? 0;
+      for (let j = 1; j <= 13; j++) s[`s${j}`] = record[`s${j}`] ?? 0;
+      for (let j = 1; j <= 12; j++) s[`i${j}`] = record[`i${j}`] ?? 0;
+      return s;
     }
-  }, [editItem, open]);
+    return buildEmptyScores();
+  });
 
   const handleScoreChange = (fieldId: string, value: number) =>
     setScores(prev => ({ ...prev, [fieldId]: value }));
@@ -86,11 +82,12 @@ export default function ImexModal({ open, panelId, editItem, onClose }: Props) {
         background: '#13131a', 
         color: '#f0f0f4' 
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const errorMsg = err instanceof Error ? err.message : 'Ralat tidak diketahui';
       Swal.fire({ 
         icon: 'error', 
         title: 'Gagal', 
-        text: err.message, 
+        text: errorMsg, 
         background: '#13131a', 
         color: '#f0f0f4', 
         confirmButtonColor: '#8b5cf6' 

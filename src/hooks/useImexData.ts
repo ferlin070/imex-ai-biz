@@ -31,9 +31,18 @@ export function useSaveImex() {
     }) => {
       const url = isEdit ? `${BASE_URL}/${id}` : BASE_URL;
       const method = isEdit ? 'PUT' : 'POST';
+      
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+      };
+      const token = process.env.NEXT_PUBLIC_JURY_ACCESS_TOKEN;
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+
       const res = await fetch(url, {
         method,
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify(payload),
       });
       const json = await res.json();
@@ -48,10 +57,20 @@ export function useDeleteImex() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (id: number) => {
-      const res = await fetch(`${BASE_URL}/${id}`, { method: 'DELETE' });
+      const headers: Record<string, string> = {};
+      const token = process.env.NEXT_PUBLIC_JURY_ACCESS_TOKEN;
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+
+      const res = await fetch(`${BASE_URL}/${id}`, { 
+        method: 'DELETE',
+        headers
+      });
       const json = await res.json();
       if (!json.success) throw new Error(json.message);
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['imex'] }),
   });
 }
+
